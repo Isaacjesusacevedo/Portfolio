@@ -11,12 +11,12 @@ function showToast(message, type = 'success', duration = 3500) {
   }
 
   const toast = document.createElement('div');
-  toast.className = `toast toast--${type === 'error' ? 'error' : 'success'}`;
+  toast.className = `toast-nb toast-nb--${type === 'error' ? 'error' : 'success'}`;
   toast.textContent = message;
   region.appendChild(toast);
 
   setTimeout(() => {
-    toast.classList.add('toast--hide');
+    toast.classList.add('toast-nb--hide');
     setTimeout(() => toast.remove(), 300);
   }, duration);
 }

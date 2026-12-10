@@ -1,149 +1,61 @@
-.timeline {
-  position: relative;
-  margin-top: var(--sp-5);
-  padding-left: 3rem;
-}
-
+/* EXPERIENCIA: línea de tiempo con línea fina y punto */
+.timeline { position: relative; list-style: none; padding-left: 2.25rem; display: grid; gap: 1.5rem; }
 .timeline::before {
   content: '';
   position: absolute;
-  left: 12px;
-  top: 0;
-  bottom: 0;
-  width: 2px;
-  background: linear-gradient(180deg, var(--brand), var(--brand-2));
-  border-radius: 2px;
+  left: 7px;
+  top: .5rem;
+  bottom: .5rem;
+  width: 1px;
+  background: linear-gradient(180deg, var(--amber), var(--line) 30%, var(--line) 85%, transparent);
 }
 
-.timeline-item {
-  position: relative;
-  padding-bottom: var(--sp-5);
-}
-
-.timeline-item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline-marker {
-  position: absolute;
-  left: -3rem;
-  top: 8px;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--card);
-  border: 3px solid var(--brand);
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
-  z-index: 1;
-}
-
-.timeline-marker::after {
+.timeline-item { position: relative; }
+.timeline-item::before {
   content: '';
   position: absolute;
-  inset: 5px;
+  left: calc(-2.25rem + 2px);
+  top: 1.9rem;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  background: var(--bg);
+  border: 2px solid var(--amber);
 }
+.timeline-item--current::before { background: var(--amber); box-shadow: 0 0 0 5px rgba(245, 158, 11, .18); }
 
-.timeline-content {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  padding: 1.75rem 2rem;
-  box-shadow: var(--shadow);
-  transition: all 0.3s ease;
-  position: relative;
-}
+.timeline-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; align-items: baseline; }
+.timeline-head h3 { margin: 0; }
+.timeline-company { color: var(--link); font-weight: 600; margin: .35rem 0 1rem; }
 
-.timeline-content:hover {
-  transform: translateX(6px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(139, 92, 246, 0.3);
-}
-
-.timeline-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 0.4rem;
-}
-
-.timeline-header h3 {
-  font-size: var(--fs-md);
-  font-weight: 700;
-  color: var(--text);
-  margin: 0;
-  letter-spacing: var(--ls-tight);
-}
-
-.timeline-date {
-  font-size: var(--fs-xs);
-  color: var(--brand-2);
-  font-weight: 600;
-  white-space: nowrap;
-  background: var(--brand-light);
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-}
-
-.timeline-company {
-  color: var(--brand);
-  font-weight: 600;
-  font-size: var(--fs-sm);
-  margin-bottom: 1rem;
-}
-
-.timeline-tasks {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.timeline-tasks li {
-  position: relative;
-  padding-left: 1.5rem;
-  margin-bottom: 0.5rem;
-  color: var(--muted);
-  font-size: var(--fs-sm);
-  line-height: var(--lh-relaxed);
-}
-
-.timeline-tasks li:last-child {
-  margin-bottom: 0;
-}
-
+.timeline-tasks { list-style: none; display: grid; gap: .55rem; }
+.timeline-tasks li { position: relative; padding-left: 1.25rem; color: var(--muted); }
 .timeline-tasks li::before {
-  content: "▸";
+  content: '';
   position: absolute;
   left: 0;
-  color: var(--brand);
-  font-weight: 700;
+  top: .7em;
+  width: 7px;
+  height: 1px;
+  background: var(--accent);
 }
 
-.timeline-tasks strong {
-  color: var(--text);
-  font-weight: 600;
+.timeline-metrics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.metric {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  padding: .35rem .75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: var(--fs-xs);
+  color: var(--muted);
 }
+.metric b { font-family: var(--font-display); font-weight: 900; font-size: .95rem; color: var(--accent); }
+.metric--success b { color: var(--success); }
 
-@media (max-width: 576px) {
-  .timeline { padding-left: 2rem; }
-  .timeline-marker { left: -2rem; }
-  .timeline-content { padding: 1.25rem; }
-  .timeline-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .timeline { padding-left: 1.5rem; }
-  .timeline-marker { left: -1.5rem; }
-  .timeline-content {
-    padding: 1rem;
-    min-width: 0;
-    overflow-wrap: break-word;
-  }
-}
+/* EDUCACIÓN */
+.edu-card h3 { margin-bottom: .35rem; }
+.edu-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; margin-bottom: .5rem; }
+.edu-place { color: var(--link); font-weight: 600; margin-bottom: .6rem; }
+.edu-card p:last-child { color: var(--muted); margin: 0; }

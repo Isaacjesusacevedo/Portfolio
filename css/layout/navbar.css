@@ -1,104 +1,70 @@
-.navbar {
-    background: rgba(255, 255, 255, 0.7);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.05);
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+/* NAVBAR */
+.navbar-nb {
+  background: rgba(4, 6, 12, .55);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  border-bottom: 1px solid var(--border-soft);
+  padding-top: .6rem;
+  padding-bottom: .6rem;
+  transition: background-color var(--transition), box-shadow var(--transition);
+}
+[data-theme="light"] .navbar-nb { background: rgba(243, 246, 251, .72); }
+
+.navbar-nb.scrolled { background: rgba(4, 6, 12, .88); box-shadow: 0 10px 30px rgba(0, 0, 0, .25); }
+[data-theme="light"] .navbar-nb.scrolled { background: rgba(243, 246, 251, .94); box-shadow: 0 10px 30px rgba(30, 58, 138, .08); }
+
+.navbar-nb .navbar-brand {
+  font-family: var(--font-display);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-size: 1.05rem;
+  color: var(--text);
+}
+.navbar-nb .navbar-brand span { color: var(--accent); }
+
+.navbar-nb .nav-link {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: var(--fs-sm);
+  padding: .5rem .75rem !important;
+  border-radius: 8px;
+  position: relative;
+}
+.navbar-nb .nav-link:hover,
+.navbar-nb .nav-link:focus-visible { color: var(--text); }
+.navbar-nb .nav-link.active,
+.navbar-nb .nav-link[aria-current="page"] { color: var(--text); }
+.navbar-nb .nav-link.active::after,
+.navbar-nb .nav-link[aria-current="page"]::after {
+  content: '';
+  position: absolute;
+  left: .75rem;
+  right: .75rem;
+  bottom: .2rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--amber);
+}
+
+.navbar-nb .navbar-toggler {
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: .45rem .6rem;
+  border-radius: 10px;
+}
+.navbar-nb .navbar-toggler:focus { box-shadow: none; }
+.navbar-nb .navbar-toggler:focus-visible { outline: 3px solid var(--focus); }
+
+.nav-actions { display: flex; align-items: center; gap: .6rem; }
+
+@media (max-width: 991.98px) {
+  .navbar-nb .navbar-collapse {
+    margin-top: .75rem;
+    padding: 1rem;
+    border-radius: var(--radius);
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
   }
-  
-  body.dark .navbar {
-    background: rgba(20, 20, 26, 0.8);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
-  }
-  
-  .navbar.scrolled {
-    background: rgba(255, 255, 255, 0.85);
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.08);
-  }
-  
-  body.dark .navbar.scrolled {
-    background: rgba(20, 20, 26, 0.95);
-    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
-  }
-  
-  .navbar-brand {
-    font-size: 1.35rem;
-    font-weight: 800;
-    background: linear-gradient(135deg, var(--brand) 0%, var(--brand-2) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    transition: transform 0.3s ease;
-  }
-  
-  .navbar-brand:hover {
-    transform: scale(1.05);
-  }
-  
-  .nav-link {
-    font-weight: 500;
-    color: var(--text);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    transition: all 0.3s ease;
-    position: relative;
-  }
-  
-  .nav-link::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 50%;
-    width: 0;
-    height: 2px;
-    background: linear-gradient(90deg, var(--brand), var(--brand-2));
-    transition: width 0.3s ease, left 0.3s ease;
-  }
-  
-  .nav-link:hover {
-    color: var(--brand);
-  }
-  
-  .nav-link:hover::after {
-    width: 80%;
-    left: 10%;
-  }
-  
-  .nav-link.active {
-    color: var(--brand);
-    background: var(--brand-light);
-  }
-  
-  #theme-toggle {
-    background: var(--card);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    width: 42px;
-    height: 42px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-size: 1.2rem;
-    padding: 0;
-  }
-  
-  #theme-toggle:hover {
-    transform: rotate(20deg) scale(1.1);
-    border-color: var(--brand);
-    box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
-  }
-  
-  @media (max-width: 991px) {
-    .navbar-nav {
-      padding: 1rem 0;
-      gap: 0.5rem;
-    }
-    
-    .nav-link::after {
-      display: none;
-    }
-  }
+  .nav-actions { margin-top: .75rem; flex-wrap: wrap; }
+}

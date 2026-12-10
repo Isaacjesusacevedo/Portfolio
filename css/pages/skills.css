@@ -1,104 +1,18 @@
-/* SKILLS */
+/* TECNOLOGÍAS: grupos con chips */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
   gap: 1.25rem;
-  margin-top: 2.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
 }
 
-/* Tarjeta de categoría */
-.skill-card {
-  background: var(--card);
-  border: 1px solid rgba(255, 255, 255, 0.06);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: var(--shadow);
-  transition: var(--transition);
+.skill-group { padding: 1.5rem; }
+.skill-group h3 {
   display: flex;
-  flex-direction: column;
-  min-height: 220px;
+  align-items: center;
+  gap: .6rem;
+  font-size: var(--fs-sm);
+  letter-spacing: .12em;
+  margin-bottom: 1rem;
 }
-
-.skill-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-  border-color: rgba(20, 184, 166, 0.3);
-}
-
-/* Icono superior */
-.skill-icon {
-  font-size: 2rem;
-  line-height: 1;
-  margin-bottom: 0.75rem;
-  display: inline-block;
-}
-
-/* Título */
-.skill-title {
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--brand-2);
-  margin: 0 0 1rem 0;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  letter-spacing: 0.01em;
-}
-
-/* Lista de skills */
-.skill-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.skill-list li {
-  color: var(--text);
-  font-size: 0.875rem;
-  line-height: 1.5;
-  padding-left: 1.2rem;
-  position: relative;
-}
-
-.skill-list li::before {
-  content: "▸";
-  position: absolute;
-  left: 0;
-  color: var(--brand);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-/* Item "en formación" — más sutil */
-.skill-list li.skill-muted {
-  color: var(--muted);
-  font-style: italic;
-  opacity: 0.7;
-}
-
-.skill-list li.skill-muted::before {
-  content: "▸";
-  color: var(--muted);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-  .skills-grid {
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  }
-  .skill-card {
-    padding: 1.25rem;
-    min-height: auto;
-  }
-  .skill-icon {
-    font-size: 1.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .skills-grid {
-    grid-template-columns: 1fr;
-  }
-}
+.skill-group h3 svg { color: var(--accent); flex: none; }
+.skill-note { color: var(--muted); font-size: var(--fs-xs); margin: .9rem 0 0; }
