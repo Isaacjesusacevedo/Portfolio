@@ -1,6 +1,8 @@
 # Documentación Técnica Detallada — Portfolio Personal
 
 > Este archivo contiene la documentación técnica completa movida desde el README principal.
+>
+> **Nota (dic. 2026):** es documentación histórica de la versión anterior del sitio. La estructura, el stack y las secciones actuales están en el [README principal](../README.md).
 
 ---
 
@@ -112,7 +114,7 @@ const scrollSpy = new bootstrap.ScrollSpy(document.body, {
 ```html
 <!-- Open Graph -->
 <meta property="og:title" content="Isaac Acevedo — Portfolio">
-<meta property="og:description" content="Desarrollador Web Junior">
+<meta property="og:description" content="Desarrollador Web Full-Stack · Analista en Sistemas">
 <meta property="og:image" content="https://.../media/og-image.jpg">
 <meta property="og:url" content="https://isaacjesusacevedo.github.io/Portfolio/">
 <meta property="og:type" content="website">
@@ -126,7 +128,7 @@ const scrollSpy = new bootstrap.ScrollSpy(document.body, {
   "@context": "https://schema.org",
   "@type": "Person",
   "name": "Isaac Acevedo",
-  "jobTitle": "Desarrollador Web Junior",
+  "jobTitle": "Desarrollador Web Full-Stack",
   "url": "https://isaacjesusacevedo.github.io/Portfolio/",
   "email": "isaac.acevedor1610@gmail.com"
 }
@@ -152,10 +154,10 @@ const scrollSpy = new bootstrap.ScrollSpy(document.body, {
 |---------|-----|-----------|------------------------|
 | **Hero** | `#inicio` | Nombre, título, stack, CTAs | Bootstrap Hero, CSS variables |
 | **Sobre mí** | `#sobre-mi` | Perfil, motivación, stack en formación | Grid, Card |
-| **Experiencia** | `#experiencia` | Tutor Programación (Instituto Tupac Amaru) + Operario (Toxic Shine) | Timeline, Badges |
+| **Experiencia** | `#experiencia` | Tutor de Programación (Instituto Tupac Amaru) + Operario y Desarrollador de Sistemas Internos (Toxic Shine) | Timeline, Badges |
 | **Tecnologías** | `#habilidades` | Grid visual de skills con nivel (básico/intermedio/avanzado) | CSS Grid, Filter |
 | **Proyectos** | `#proyectos` | Tarjetas con capturas, descripción técnica, links demo/repo | Modal, Carousel |
-| **Educación** | `#educacion` | Analista en Sistemas (3er año) + Curso Municipalidad | Card, List group |
+| **Educación** | `#educacion` | Técnico Superior en Análisis de Sistemas (egresado dic. 2026) + Curso Municipalidad | Card, List group |
 | **Contacto** | `#contacto` | Formulario funcional + links email/LinkedIn/GitHub | EmailJS, Validación |
 
 ---
