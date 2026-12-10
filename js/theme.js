@@ -2,6 +2,18 @@ const toggleBtn = document.getElementById("theme-toggle");
 const body = document.body;
 const root = document.documentElement;
 
+// Ícono, etiqueta accesible y theme-color según el tema activo
+function updateToggle(theme) {
+    const isLight = theme === "light";
+    toggleBtn.textContent = isLight ? "🌙" : "☀️";
+    // Etiqueta fija + aria-pressed: "Tema claro" activado / desactivado
+    toggleBtn.setAttribute("aria-label", "Tema claro");
+    toggleBtn.setAttribute("aria-pressed", String(isLight));
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) => {
+        m.setAttribute("content", isLight ? "#F3F6FB" : "#04060C");
+    });
+}
+
 if (!toggleBtn) {
     console.error("ERROR: No se encontró el botón con ID 'theme-toggle'");
 } else {
@@ -14,7 +26,7 @@ if (!toggleBtn) {
 
     body.style.transition = 'none';
     body.classList.add(savedTheme);
-    toggleBtn.textContent = savedTheme === "light" ? "☀️" : "🌙";
+    updateToggle(savedTheme);
 
     requestAnimationFrame(() => {
         body.style.transition = '';
@@ -33,8 +45,8 @@ if (!toggleBtn) {
         body.classList.add(newTheme);
         localStorage.setItem("theme", newTheme);
 
-        // Actualizar ícono al instante
-        toggleBtn.textContent = newTheme === "light" ? "☀️" : "🌙";
+        // Actualizar ícono y estado accesible al instante
+        updateToggle(newTheme);
 
         // Animar el botón (rotación corta)
         toggleBtn.style.transform = "rotate(180deg)";
