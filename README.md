@@ -1,6 +1,6 @@
 <div align="center">
 Portfolio Personal — Isaac Acevedo
-Desarrollador Web Junior | JavaScript · Node.js · React · Vue.js · SQL Server · Git · APIs REST
+Desarrollador Web Full-Stack · Técnico Superior en Análisis de Sistemas | JavaScript · Node.js · React · Vue.js · SQL Server · Git · APIs REST
 <a href="https://isaacjesusacevedo.github.io/Portfolio/">
   <img src="https://img.shields.io/badge/🔗%20Ver%20Demo%20en%20Vivo-2563EB?style=for-the-badge&logo=google-chrome&logoColor=white" />
 </a>
@@ -16,7 +16,7 @@ Desarrollador Web Junior | JavaScript · Node.js · React · Vue.js · SQL Serve
 </div>
 
 📋 Sobre este proyecto
-Este es mi portfolio personal como Desarrollador Web Junior. Lo construí desde cero para mostrar mis habilidades técnicas, proyectos personales y trayectoria profesional de forma clara, accesible y responsive.
+Este es mi portfolio personal como Desarrollador Web Full-Stack y Técnico Superior en Análisis de Sistemas. Lo construí desde cero para mostrar mis habilidades técnicas, proyectos personales y trayectoria profesional de forma clara, accesible y responsive.
 El sitio está desarrollado con HTML5 semántico, CSS3 custom y Bootstrap 5.3, complementado con JavaScript vanilla para funcionalidades interactivas como el cambio de tema (claro/oscuro), validación de formularios y envío de emails mediante EmailJS.
 Cada sección del portfolio refleja mi enfoque en el código limpio, la experiencia de usuario y la documentación técnica.
 
@@ -83,10 +83,10 @@ Portfolio/
 🖼️ Secciones del portfolio
 Hero — Presentación con nombre, stack técnico y CTAs
 Sobre mí — Perfil profesional, motivación y tecnologías en formación
-Experiencia — Tutor de Programación + Supervisor de Operaciones
+Experiencia — Tutor de Programación + Operario y Desarrollador de Sistemas Internos
 Tecnologías — Grid visual de skills con nivel de dominio
 Proyectos — Tarjetas con capturas, descripciones y links a demos/repos
-Educación — Analista en Sistemas (3er año) + Curso Municipalidad Gral. San Martín
+Educación — Técnico Superior en Análisis de Sistemas (egresado 2026) + Curso Municipalidad Gral. San Martín
 Contacto — Formulario funcional + links a email, LinkedIn y GitHub
 
 🚀 Cómo ejecutar localmente
@@ -123,6 +123,6 @@ Nota: El formulario de contacto requiere una clave de EmailJS para funcionar en 
 | **Portfolio** | [isaacjesusacevedo.github.io/Portfolio/](https://isaacjesusacevedo.github.io/Portfolio/)        |
 
 <div align="center">
-© Isaac Acevedo — Desarrollador Web Junior
+© Isaac Acevedo — Desarrollador Web Full-Stack
 Hecho con ❤️ y mucho ☕
 </div>
