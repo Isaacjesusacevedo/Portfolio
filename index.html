@@ -157,7 +157,7 @@
 
       <div class="hero-visual">
         <div class="portrait">
-          <img src="media/fotocv.jpeg" alt="Isaac Acevedo, sonriendo, con camisa a cuadros" width="400" height="500" fetchpriority="high" />
+          <img src="media/fotocv.webp" alt="Isaac Acevedo, sonriendo, con camisa a cuadros" width="640" height="856" fetchpriority="high" />
         </div>
         <div class="hero-float hero-float--top card-nb stat">
           <div class="stat-value">+5 años</div>
@@ -333,6 +333,7 @@
       <div class="section-head reveal">
         <p class="kicker">Proyectos</p>
         <h2 id="proyectos-title">Lo que construí</h2>
+        <p class="lead-nb">Sistemas en producción, proyectos en equipo y trabajos personales.</p>
       </div>
 
       <div class="projects-grid">
@@ -344,7 +345,7 @@
           </div>
           <div class="project-body">
             <h3>Sistema Industrial</h3>
-            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">TypeScript</li><li class="chip">.NET 9</li><li class="chip">SQL Server</li></ul>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">TypeScript</li><li class="chip">ASP.NET Core 9</li><li class="chip">SQL Server</li><li class="chip">JWT</li></ul>
             <p class="project-desc">App web para controlar la producción semanal de una planta. Reemplazó las planillas de Excel y está en uso diario desde 2023.</p>
             <div class="featured-stats">
               <div class="stat"><div class="stat-value">3 h → 1 h</div><div class="stat-label">control de stock semanal</div></div>
@@ -361,13 +362,21 @@
 
         <article class="project card-nb card-nb--hover reveal">
           <div class="project-media">
-            <img src="media/proyectos/sistema-academico.png" alt="Sistema de Gestión Institucional: pantalla principal" width="1874" height="861" loading="lazy">
-            <img class="img-hover" src="media/proyectos/sistema-academico-formulario.png" alt="" width="1202" height="914" loading="lazy">
+            <img src="media/proyectos/sistema-academico.webp" alt="Sistema de Gestión Institucional: pantalla de inicio del instituto" width="960" height="441" loading="lazy">
+            <img class="img-hover" src="media/proyectos/sistema-academico-formulario.webp" alt="" width="960" height="730" loading="lazy">
           </div>
           <div class="project-body">
             <h3>Sistema de Gestión Institucional</h3>
-            <ul class="chips" aria-label="Stack"><li class="chip">HTML · CSS · JS</li><li class="chip">ASP.NET Core 9</li><li class="chip">SQL Server</li></ul>
-            <p class="project-desc">Gestión académica del Instituto Tupac Amaru. Proyecto en equipo.</p>
+            <ul class="chips" aria-label="Stack"><li class="chip">HTML · CSS · JS</li><li class="chip">ASP.NET Core 9</li><li class="chip">ADO.NET</li><li class="chip">SQL Server</li><li class="chip">JWT + BCrypt</li></ul>
+            <p class="project-desc">Gestión académica del Instituto Tupac Amaru: carreras, alumnos, administradores, profesores, listados y formularios. Proyecto en equipo.</p>
+            <ul class="project-results">
+              <li>Inscripción con 3 APIs: <strong>api-estudiantes</strong>, <strong>api-inf-academica</strong> (valida al alumno contra api-estudiantes) y <strong>api-inscripcion</strong>.</li>
+              <li>Mi rol: módulo de Inscripción / Información Académica (api-inf-academica) y defensa del proyecto final.</li>
+            </ul>
+            <ul class="evolution" aria-label="Evolución técnica">
+              <li><b>Datos:</b> archivos JSON <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">pasó a</span> SQL Server + JWT</li>
+              <li><b>Frontend:</b> Vue 3 <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">pasó a</span> HTML, CSS y JavaScript</li>
+            </ul>
             <div class="project-links">
               <a href="https://paginawebtupacamaru.netlify.app/login" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
               <a href="https://github.com/Isaacjesusacevedo/PaginaWebTupacAmaru" target="_blank" rel="noopener" class="btn-ghost btn-small">Código</a>
@@ -377,29 +386,39 @@
 
         <article class="project card-nb card-nb--hover reveal">
           <div class="project-media">
-            <img src="media/proyectos/brana.png" alt="Brana — Esoteric Store: portada de la tienda" width="1805" height="901" loading="lazy">
-            <img class="img-hover" src="media/proyectos/brana-filosofia.png" alt="" width="1755" height="913" loading="lazy">
+            <img src="media/proyectos/brana.webp" alt="Brana — Esoteric Store: portada de la tienda" width="960" height="479" loading="lazy">
+            <img class="img-hover" src="media/proyectos/brana-filosofia.webp" alt="" width="960" height="499" loading="lazy">
           </div>
           <div class="project-body">
             <h3>Brana — Esoteric Store</h3>
-            <ul class="chips" aria-label="Stack"><li class="chip">ASP.NET Core 9</li><li class="chip">PostgreSQL</li><li class="chip">Docker</li></ul>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">ASP.NET Core 9</li><li class="chip">EF Core</li><li class="chip">PostgreSQL (Supabase)</li><li class="chip">Docker</li></ul>
             <p class="project-desc">E-commerce con catálogo, carrito, checkout de invitado y panel de administración.</p>
+            <ul class="project-results">
+              <li>Checkout de invitado, sin obligar a registrarse.</li>
+              <li>Panel de administración con carga de imágenes a Cloudinary.</li>
+              <li>Backend en Docker sobre PostgreSQL (Supabase).</li>
+            </ul>
             <div class="project-links">
               <a href="https://transcendent-torrone-b7c5f8.netlify.app" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
               <a href="https://github.com/Isaacjesusacevedo/Brana" target="_blank" rel="noopener" class="btn-ghost btn-small">Código</a>
+              <a href="https://github.com/Isaacjesusacevedo/brana-backend" target="_blank" rel="noopener" class="btn-ghost btn-small">Código backend</a>
             </div>
           </div>
         </article>
 
         <article class="project card-nb card-nb--hover reveal">
           <div class="project-media">
-            <img src="media/proyectos/mymqueens.png" alt="MyMQueens: portada del sitio de turnos" width="830" height="529" loading="lazy">
-            <img class="img-hover" src="media/proyectos/mymqueens-turnos.png" alt="" width="1835" height="792" loading="lazy">
+            <img src="media/proyectos/mymqueens.webp" alt="MyMQueens: portada del sitio de turnos" width="830" height="529" loading="lazy">
+            <img class="img-hover" src="media/proyectos/mymqueens-turnos.webp" alt="" width="960" height="414" loading="lazy">
           </div>
           <div class="project-body">
             <h3>MyMQueens</h3>
-            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">Vite</li><li class="chip">TypeScript</li></ul>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">Vite</li><li class="chip">TypeScript</li><li class="chip">GitHub Pages</li></ul>
             <p class="project-desc">Reservas de turnos para peluquería y nail art, con combos con descuento.</p>
+            <ul class="project-results">
+              <li>Combos de servicios con descuento.</li>
+              <li>Varios servicios en una misma reserva.</li>
+            </ul>
             <div class="project-links">
               <a href="https://isaacjesusacevedo.github.io/MyMQueens/" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
               <a href="https://github.com/Isaacjesusacevedo/MyMQueens" target="_blank" rel="noopener" class="btn-ghost btn-small">Código</a>
@@ -409,17 +428,33 @@
 
         <article class="project card-nb card-nb--hover reveal">
           <div class="project-media">
-            <img src="media/proyectos/portfolio.png" alt="Captura de este portfolio" width="1408" height="698" loading="lazy">
+            <img src="media/proyectos/portfolio.webp" alt="Captura de este portfolio con la identidad Navy Blue" width="960" height="600" loading="lazy">
           </div>
           <div class="project-body">
             <h3>Este portfolio</h3>
             <ul class="chips" aria-label="Stack"><li class="chip">HTML5</li><li class="chip">CSS3</li><li class="chip">Bootstrap 5.3</li><li class="chip">JavaScript</li></ul>
-            <p class="project-desc">Sitio personal hecho desde cero, con tema claro y oscuro y formulario de contacto.</p>
+            <p class="project-desc">Sitio personal hecho desde cero, sin frameworks ni build, con la identidad visual de Navy Blue.</p>
+            <ul class="project-results">
+              <li>Tema claro y oscuro persistente y accesible.</li>
+              <li>Formulario de contacto con validación y envío real (EmailJS).</li>
+            </ul>
             <div class="project-links">
               <a href="https://github.com/Isaacjesusacevedo/Portfolio" target="_blank" rel="noopener" class="btn-ghost btn-small">Código</a>
             </div>
           </div>
         </article>
+      </div>
+
+      <div class="roadmap card-nb card-pad reveal">
+        <h3>En camino</h3>
+        <ul class="chips">
+          <li class="chip">Sistema Industrial v2.0 · multiempresa (feb. 2027)</li>
+          <li class="chip">Reportes en PDF</li>
+          <li class="chip">PWA offline-first</li>
+          <li class="chip">Dashboards con Chart.js</li>
+          <li class="chip">Tests con Vitest + Playwright</li>
+          <li class="chip">Recetas de insumos con aviso de faltantes</li>
+        </ul>
       </div>
     </div>
   </section>
