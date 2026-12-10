@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="es-AR" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sistema Industrial – Caso de estudio · Isaac Acevedo</title>
+  <meta name="description" content="Caso de estudio de Sistema Industrial: app web que reemplazó el Excel de producción semanal de una planta. Vue 3, ASP.NET Core 9 y SQL Server." />
+  <meta name="author" content="Isaac Acevedo" />
+  <link rel="canonical" href="https://isaacjesusacevedo.github.io/Portfolio/sistema-industrial.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#04060C" />
+
+  <script>
+    (function () {
+      var root = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', t);
+      root.setAttribute('data-bs-theme', t);
+      root.classList.add('js');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F3F6FB' : '#04060C');
+    })();
+  </script>
+
+  <link rel="icon" href="media/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="media/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="media/favicon/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="media/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="site.webmanifest" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Isaac Acevedo · Portfolio" />
+  <meta property="og:url" content="https://isaacjesusacevedo.github.io/Portfolio/sistema-industrial.html" />
+  <meta property="og:title" content="Sistema Industrial – Caso de estudio" />
+  <meta property="og:description" content="Del Excel a un sistema web en uso diario: control de stock de 3 h a 1 h, +40% de productividad y 0 errores de cálculo." />
+  <meta property="og:image" content="https://isaacjesusacevedo.github.io/Portfolio/media/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="es_AR" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sistema Industrial – Caso de estudio" />
+  <meta name="twitter:description" content="Del Excel a un sistema web en uso diario: control de stock de 3 h a 1 h, +40% de productividad y 0 errores de cálculo." />
+  <meta name="twitter:image" content="https://isaacjesusacevedo.github.io/Portfolio/media/og/og-image.jpg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="css/base/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Sistema Industrial",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web",
+    "url": "https://sistema-industrial-teal.vercel.app/semanas",
+    "description": "App web para controlar la producción semanal de una planta: qué hay que producir, cuánto se produjo cada día, qué falta y qué sobra.",
+    "author": { "@type": "Person", "name": "Isaac Acevedo", "url": "https://isaacjesusacevedo.github.io/Portfolio/" },
+    "publisher": { "@type": "Organization", "name": "Navy Blue", "sameAs": "https://www.instagram.com/navyblue.sistemas/" }
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <nav id="topnav" class="navbar navbar-expand-lg fixed-top navbar-nb" aria-label="Principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Isaac <span>Acevedo</span></a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navcol" aria-controls="navcol" aria-expanded="false" aria-label="Abrir menú de navegación">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navcol">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="index.html#sobre-mi">Sobre mí</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#experiencia">Experiencia</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#habilidades">Tecnologías</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#proyectos" aria-current="page">Proyectos</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#educacion">Educación</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#contacto">Contacto</a></li>
+        </ul>
+        <div class="nav-actions ms-lg-3">
+          <a class="btn-brand btn-small" href="media/cvisaacjesusacevedo.pdf" download="CV-Isaac-Acevedo.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+            Descargar CV
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Tema claro" aria-pressed="false">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+    <!-- 1. ENCABEZADO -->
+    <header class="cs-hero">
+      <svg class="deco-lines deco-lines--hero-right" viewBox="0 0 460 120" fill="none" aria-hidden="true">
+        <path d="M460 100H260L200 30H40" stroke="currentColor" stroke-width="1"/>
+        <circle cx="40" cy="30" r="4"/>
+      </svg>
+      <div class="container">
+        <nav aria-label="Ruta de navegación">
+          <ol class="breadcrumb-nb">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#proyectos">Proyectos</a></li>
+            <li aria-current="page">Sistema Industrial</li>
+          </ol>
+        </nav>
+
+        <img class="cs-logo logo-dark" src="media/brand/sistema-industrial-logo-negativo.svg" alt="Sistema Industrial by Navy Blue" width="1062" height="300">
+        <img class="cs-logo logo-light" src="media/brand/sistema-industrial-logo-color.svg" alt="Sistema Industrial by Navy Blue" width="1062" height="300">
+
+        <p class="kicker">Caso de estudio</p>
+        <h1>Del Excel a un sistema que se usa todos los días en planta</h1>
+        <p class="cs-lead">
+          Una app web para controlar la producción semanal de una planta. Muestra qué hay que producir,
+          cuánto se produjo cada día, qué falta y qué sobra.
+        </p>
+
+        <ul class="chips" aria-label="Stack">
+          <li class="chip">Vue 3</li><li class="chip">TypeScript</li><li class="chip">Pinia</li><li class="chip">Element Plus</li>
+          <li class="chip">ASP.NET Core 9</li><li class="chip">EF Core</li><li class="chip">Stored Procedures</li><li class="chip">JWT</li>
+          <li class="chip">SQL Server</li><li class="chip">MSTest</li><li class="chip">Vercel + Render</li>
+        </ul>
+
+        <div class="cs-actions">
+          <a class="btn-brand btn-lg-nb" href="https://sistema-industrial-teal.vercel.app/semanas" target="_blank" rel="noopener">
+            Ver demo
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>
+          </a>
+          <a class="btn-ghost btn-lg-nb" href="https://github.com/Isaacjesusacevedo/SistemaIndustrial" target="_blank" rel="noopener">Ver código</a>
+        </div>
+        <p class="cs-meta"><span class="pulse-dot" aria-hidden="true"></span>En uso diario desde 2023, con más de 20 semanas registradas.</p>
+      </div>
+    </header>
+
+    <!-- 2. EL PROBLEMA -->
+    <section class="section section--alt" aria-labelledby="problema-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">El problema</p>
+          <h2 id="problema-title">Cinco señales de que el Excel ya no alcanzaba</h2>
+          <p class="lead-nb">Así se controlaba la producción semanal antes del sistema.</p>
+        </div>
+        <ol class="problem-list">
+          <li class="problem-item card-nb reveal"><p>Había <strong>una hoja por semana</strong>.</p></li>
+          <li class="problem-item card-nb reveal"><p>Las <strong>fórmulas se rompían</strong>.</p></li>
+          <li class="problem-item card-nb reveal"><p><strong>Varias personas</strong> cargaban el mismo archivo.</p></li>
+          <li class="problem-item card-nb reveal"><p>Controlar el stock llevaba <strong>3 horas por semana</strong>.</p></li>
+          <li class="problem-item card-nb reveal"><p>No se sabía <strong>quién había cargado</strong> cada dato.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 3. LA SOLUCIÓN -->
+    <section class="section" aria-labelledby="solucion-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">La solución</p>
+          <h2 id="solucion-title">Cómo funciona, en 5 pasos</h2>
+        </div>
+        <div class="steps-layout">
+          <ol class="steps">
+            <li class="step card-nb reveal"><p>Se crea la semana (lunes a sábado).</p></li>
+            <li class="step card-nb reveal"><p>Se carga el pedido y el stock inicial desde el catálogo.</p></li>
+            <li class="step card-nb reveal"><p>Cada sector registra lo producido por día.</p></li>
+            <li class="step card-nb reveal"><p>El sistema calcula solo el stock, los faltantes y el avance.</p></li>
+            <li class="step card-nb reveal"><p>Producción y gerencia ven el consolidado y cierran la semana.</p></li>
+          </ol>
+
+          <div class="formulas card-nb reveal">
+            <h3>Las fórmulas que calcula el sistema</h3>
+            <dl class="formula-list">
+              <div>
+                <dt>Stock total</dt>
+                <dd>Stock inicial + Producido − Pedido</dd>
+              </div>
+              <div>
+                <dt>Tachos estimados</dt>
+                <dd>Stock total ÷ Promedio por tacho</dd>
+              </div>
+              <div>
+                <dt>Avance</dt>
+                <dd>(Stock inicial + Producido) ÷ Pedido</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. LAS 4 PANTALLAS -->
+    <section class="section section--alt" aria-labelledby="pantallas-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Las pantallas</p>
+          <h2 id="pantallas-title">Las 4 pantallas clave</h2>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger" type="button" data-group="capturas" data-title="Avance de la semana" aria-label="Ampliar captura: Avance de la semana">
+              <img src="media/sistema-industrial/capturas/avance-semana.webp" alt="Pantalla de avance de la semana: barra de progreso al 70% y tarjetas de semana activa, insumos, stock y tirado" width="1168" height="881" loading="lazy">
+            </button>
+            <figcaption><strong>Avance de la semana</strong><span>Progreso general y estado de cada sector, en tiempo real.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger" type="button" data-group="capturas" data-title="Carga diaria por sector" aria-label="Ampliar captura: Carga diaria por sector">
+              <img src="media/sistema-industrial/capturas/carga-diaria.webp" alt="Pantalla del sector Tirado: tabla con pedido, stock inicial, tirado, stock total, tachos estimados y estado Sobra o Falta" width="868" height="822" loading="lazy">
+            </button>
+            <figcaption><strong>Carga diaria por sector</strong><span>Cada sector registra lo producido y ve al instante si sobra o falta.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger" type="button" data-group="capturas" data-title="Faltantes y sobrantes" aria-label="Ampliar captura: Faltantes y sobrantes">
+              <img src="media/sistema-industrial/capturas/faltantes-sobrantes.webp" alt="Tabla consolidada con stock total en naranja cuando sobra y en rojo cuando falta, y tachos estimados por producto" width="918" height="841" loading="lazy">
+            </button>
+            <figcaption><strong>Faltantes y sobrantes</strong><span>El consolidado marca en rojo lo que falta producir.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger" type="button" data-group="capturas" data-title="Historial de semanas" aria-label="Ampliar captura: Historial de semanas">
+              <img src="media/sistema-industrial/capturas/historial-semanas.webp" alt="Listado de semanas registradas con número, período de lunes a sábado y duración de 6 días" width="1168" height="881" loading="lazy">
+            </button>
+            <figcaption><strong>Historial de semanas</strong><span>Todas las semanas quedan guardadas para consultar.</span></figcaption>
+          </figure>
+        </div>
+        <p class="gallery-note">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10 10 0 0 1 12 20c-7 0-10-8-10-8a18.4 18.4 0 0 1 5.06-5.94M9.9 4.24A9 9 0 0 1 12 4c7 0 10 8 10 8a18.5 18.5 0 0 1-2.16 3.19M1 1l22 22"/></svg>
+          Capturas reales, nombres de productos ocultos.
+        </p>
+      </div>
+    </section>
+
+    <!-- 5. RESULTADOS -->
+    <section class="section" aria-labelledby="resultados-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Resultados</p>
+          <h2 id="resultados-title">Lo que cambió en planta</h2>
+        </div>
+        <div class="results-grid">
+          <div class="result card-nb reveal">
+            <div class="stat-value">3 h → 1 h</div>
+            <div class="stat-label">control de stock semanal</div>
+          </div>
+          <div class="result card-nb reveal">
+            <div class="stat-value stat-value--success">+40%</div>
+            <div class="stat-label">de productividad en los sectores que usan el sistema</div>
+          </div>
+          <div class="result card-nb reveal">
+            <div class="stat-value">−60%</div>
+            <div class="stat-label">de errores técnicos gracias a la validación automática</div>
+          </div>
+          <div class="result card-nb reveal">
+            <div class="stat-value stat-value--success">0</div>
+            <div class="stat-label">errores de cálculo</div>
+          </div>
+          <div class="result card-nb reveal">
+            <div class="stat-value">20% → 80%</div>
+            <div class="stat-label">del control de stock automatizado</div>
+          </div>
+        </div>
+        <p class="results-foot reveal">En uso diario desde 2023, con más de 20 semanas registradas.</p>
+      </div>
+    </section>
+
+    <!-- 6. ANTES Y DESPUÉS -->
+    <section class="section section--alt" aria-labelledby="comparacion-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Antes y después</p>
+          <h2 id="comparacion-title">Excel vs. Sistema Industrial</h2>
+        </div>
+        <div class="compare-wrap card-nb reveal">
+          <table class="compare">
+            <caption>Cómo se resolvió cada problema</caption>
+            <thead>
+              <tr><th scope="col">Con Excel</th><th scope="col">Con Sistema Industrial</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Una hoja por semana</td><td>Base de datos centralizada</td></tr>
+              <tr><td>Fórmulas que se rompen</td><td>Cálculos automáticos</td></tr>
+              <tr><td>Errores de tipeo</td><td>Validaciones al cargar</td></tr>
+              <tr><td>Un archivo para todos</td><td>Acceso web simultáneo</td></tr>
+              <tr><td>Sin histórico</td><td>Todas las semanas guardadas</td></tr>
+              <tr><td>Sin control de acceso</td><td>Usuarios con login</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. PLANIFICACIÓN -->
+    <section class="section" aria-labelledby="planificacion-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Análisis y planificación</p>
+          <h2 id="planificacion-title">Cómo lo planifiqué</h2>
+          <p class="lead-nb">Antes de programar, modelé el sistema y planifiqué la versión 2.0.</p>
+        </div>
+        <div class="gallery">
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger lb-trigger--contain" type="button" data-group="diagramas" data-title="Diagrama de clases UML" aria-label="Ampliar diagrama de clases UML">
+              <img src="media/sistema-industrial/diagramas/uml-clases.webp" alt="Diagrama de clases UML de Sistema Industrial con sus entidades y relaciones" width="1800" height="1467" loading="lazy">
+            </button>
+            <figcaption><strong>Diagrama de clases UML</strong><span>Las entidades del sistema y cómo se relacionan entre sí.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger lb-trigger--contain" type="button" data-group="diagramas" data-title="Diagrama de actividad" aria-label="Ampliar diagrama de actividad">
+              <img src="media/sistema-industrial/diagramas/diagrama-actividad.webp" alt="Diagrama de actividad del flujo semanal, desde la creación de la semana hasta el cierre" width="1800" height="1656" loading="lazy">
+            </button>
+            <figcaption><strong>Diagrama de actividad</strong><span>El flujo de una semana de producción, de punta a punta.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger lb-trigger--contain" type="button" data-group="diagramas" data-title="Red PERT (parte 1)" aria-label="Ampliar red PERT, parte 1">
+              <img src="media/sistema-industrial/diagramas/pert-1.webp" alt="Red PERT, primera parte: tareas de preparación, login y roles, configuración por rubro, multiempresa y reportes, con el camino crítico en naranja" width="1800" height="613" loading="lazy">
+            </button>
+            <figcaption><strong>Red PERT (parte 1)</strong><span>14 tareas y 54 días hábiles. En naranja, el camino crítico.</span></figcaption>
+          </figure>
+          <figure class="gallery-item card-nb reveal">
+            <button class="lb-trigger lb-trigger--contain" type="button" data-group="diagramas" data-title="Red PERT (parte 2)" aria-label="Ampliar red PERT, parte 2">
+              <img src="media/sistema-industrial/diagramas/pert-2.webp" alt="Red PERT, segunda parte: tareas finales hasta el release, con el camino crítico en naranja" width="1800" height="690" loading="lazy">
+            </button>
+            <figcaption><strong>Red PERT (parte 2)</strong><span>Continuación de la red hasta el lanzamiento, con holguras por tarea.</span></figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--wide card-nb reveal">
+            <button class="lb-trigger lb-trigger--contain" type="button" data-group="diagramas" data-title="Gantt de la versión 2.0" aria-label="Ampliar Gantt de la versión 2.0">
+              <img src="media/sistema-industrial/diagramas/gantt-v2.webp" alt="Cronograma Gantt de Sistema Industrial v2 organizado en sprints, con el camino crítico en naranja y el release a principios de febrero" width="1800" height="991" loading="lazy">
+            </button>
+            <figcaption><strong>Gantt de la versión 2.0</strong><span>Multiempresa, reportes en PDF y modo sin conexión, organizado en sprints hasta febrero de 2027.</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. ARQUITECTURA -->
+    <section class="section section--alt" aria-labelledby="arquitectura-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Arquitectura</p>
+          <h2 id="arquitectura-title">N-Tier, de la pantalla a la base</h2>
+          <p class="lead-nb">Cada capa tiene una responsabilidad clara, y eso hace que el sistema sea fácil de probar y de mantener.</p>
+        </div>
+        <div class="arch card-nb reveal">
+          <ol class="arch-flow" aria-label="Flujo de una petición">
+            <li class="arch-node"><b>Frontend</b><span>Vue 3 + TypeScript<br>Pinia · Element Plus</span><small>Vercel</small></li>
+            <li class="arch-node"><b>API</b><span>ASP.NET Core 9<br>Autenticación JWT</span><small>Render</small></li>
+            <li class="arch-node"><b>BR</b><span>Reglas de negocio<br>Cálculos y validaciones</span><small>Lógica</small></li>
+            <li class="arch-node"><b>AD</b><span>Acceso a datos<br>Stored procedures</span><small>Datos</small></li>
+            <li class="arch-node arch-node--db"><b>SQL Server</b><span>Semanas, productos<br>y registros diarios</span><small>Base de datos</small></li>
+          </ol>
+          <div class="arch-tags">
+            <span class="chip">34 tests MSTest</span>
+            <span class="chip">JWT</span>
+            <span class="chip">Stored procedures</span>
+            <span class="chip">Deploy Vercel + Render</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. QUÉ SIGUE -->
+    <section class="section" aria-labelledby="sigue-title">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="kicker">Qué sigue</p>
+          <h2 id="sigue-title">Próximos pasos</h2>
+        </div>
+        <div class="grid-2">
+          <article class="next-card card-nb card-pad reveal">
+            <span class="pill">Previsto para feb. 2027</span>
+            <h3>Versión 2.0</h3>
+            <p>Multiempresa, reportes en PDF y modo sin conexión.</p>
+          </article>
+          <article class="next-card card-nb card-pad reveal">
+            <span class="pill">En diseño</span>
+            <h3>Recetas de insumos</h3>
+            <p>Recetas de insumos por producto, con aviso automático de los insumos que faltan para la semana.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CTA -->
+    <section class="section section--alt" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-band card-nb reveal">
+          <p class="kicker">Navy Blue</p>
+          <h2 id="cta-title">¿Tu empresa todavía controla la producción con planillas?</h2>
+          <p>Sistema Industrial es el primer producto de Navy Blue, mi marca de sistemas web para PyMEs.</p>
+          <div class="cs-actions">
+            <a class="btn-accent btn-lg-nb" href="index.html#contacto">Contactame</a>
+            <a class="btn-ghost btn-lg-nb" href="https://www.instagram.com/navyblue.sistemas/" target="_blank" rel="noopener">Instagram de Navy Blue</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">Isaac Acevedo</p>
+          <p class="footer-tagline">Desarrollador Web Full-Stack · Analista en Sistemas</p>
+          <p class="footer-desc">Construyo aplicaciones web con foco en código limpio, buenas prácticas y experiencia de usuario.</p>
+        </div>
+
+        <nav aria-label="Navegación del pie">
+          <h2 class="footer-title">Navegación</h2>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="index.html#sobre-mi">Sobre mí</a></li>
+            <li><a href="index.html#experiencia">Experiencia</a></li>
+            <li><a href="index.html#proyectos">Proyectos</a></li>
+            <li><a href="index.html#educacion">Educación</a></li>
+            <li><a href="index.html#contacto">Contacto</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer-title">Contacto</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:isaac.acevedor1610@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/isaac-acevedo-9a41a4282/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/Isaacjesusacevedo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://wa.me/5491127298993" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <a class="footer-brand-logo" href="https://www.instagram.com/navyblue.sistemas/" target="_blank" rel="noopener" aria-label="Navy Blue en Instagram">
+            <img class="logo-dark" src="media/brand/navyblue-logo-negativo.svg" alt="Navy Blue" width="170" height="62" loading="lazy">
+            <img class="logo-light" src="media/brand/navyblue-logo-color.svg" alt="Navy Blue" width="170" height="62" loading="lazy">
+          </a>
+          <p class="footer-brand-text">Sistemas web para PyMEs.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Isaac Acevedo · Todos los derechos reservados</p>
+        <p>José León Suárez, Buenos Aires, Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox -->
+  <dialog id="lightbox" class="lightbox" aria-label="Imagen ampliada">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p class="lightbox-caption" aria-live="polite"></p>
+        <div class="lightbox-controls">
+          <button class="lightbox-btn" type="button" data-lb="prev" aria-label="Imagen anterior">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="lightbox-btn" type="button" data-lb="next" aria-label="Imagen siguiente">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+          <button class="lightbox-btn" type="button" data-lb="close" aria-label="Cerrar (Esc)">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-stage"><img alt=""></div>
+    </div>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous" defer></script>
+  <script src="js/theme.js" defer></script>
+  <script src="js/lightbox.js" defer></script>
+</body>
+</html>
