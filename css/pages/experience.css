@@ -40,7 +40,7 @@
   background: var(--accent);
 }
 
-.timeline-metrics { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
+.timeline-metrics { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.1rem; }
 .metric {
   display: inline-flex;
   align-items: baseline;
