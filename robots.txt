@@ -1,0 +1,7 @@
+# Nota: GitHub Pages de proyecto (/Portfolio/) no sirve este archivo en la raíz del dominio
+# (isaacjesusacevedo.github.io/robots.txt). Se mantiene para referencia y por si el sitio
+# pasa a un dominio propio. El sitemap también se puede enviar desde Google Search Console.
+User-agent: *
+Allow: /
+
+Sitemap: https://isaacjesusacevedo.github.io/Portfolio/sitemap.xml

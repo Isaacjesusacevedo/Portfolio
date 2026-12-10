@@ -1,3 +1,7 @@
+/* Fuentes de respaldo con métricas ajustadas: evitan saltos de layout mientras cargan Inter y Montserrat */
+@font-face { font-family: 'Inter Fallback'; src: local('Arial'); size-adjust: 107.1%; ascent-override: 90.4%; descent-override: 22.5%; line-gap-override: 0%; }
+@font-face { font-family: 'Montserrat Fallback'; src: local('Arial'); size-adjust: 113.4%; ascent-override: 85.4%; descent-override: 22.1%; line-gap-override: 0%; }
+
 /* =========================================================
    NAVY BLUE · Design tokens
    Tema oscuro por defecto; el claro se activa con
@@ -38,8 +42,8 @@
   --focus: var(--amber);
 
   /* Tipografía */
-  --font-display: 'Montserrat', 'Segoe UI', system-ui, sans-serif;
-  --font-body: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-display: 'Montserrat', 'Montserrat Fallback', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter', 'Inter Fallback', 'Segoe UI', system-ui, -apple-system, sans-serif;
   --fs-xs: .75rem;
   --fs-sm: .875rem;
   --fs-base: 1rem;
@@ -149,6 +153,11 @@ a { color: var(--link); text-decoration: none; transition: color var(--transitio
 a:hover { color: var(--text); }
 
 strong { font-weight: 700; color: var(--text); }
+
+/* Links dentro de texto: subrayados para no depender sólo del color */
+main :is(p, li) > a:not([class]),
+main :is(p, li, span) > strong > a,
+main li > span > a:not([class]) { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
 
 img { max-width: 100%; height: auto; display: block; }
 

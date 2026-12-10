@@ -1,4 +1,6 @@
-/* Estilos compartidos (index.html, sistema-industrial.html, 404.html) */
+/* Índice de todos los estilos.
+   index.html y sistema-industrial.html cargan estos archivos con un <link> cada uno
+   (descarga en paralelo, mejor rendimiento). 404.html usa este archivo completo. */
 @import "./global.css";
 
 @import "../components/buttons.css";

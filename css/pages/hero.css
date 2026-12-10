@@ -3,8 +3,8 @@
   position: relative;
   min-height: 100svh;
   display: flex;
-  align-items: center;
-  padding: 7.5rem 0 4.5rem;
+  align-items: flex-start;
+  padding: 8rem 0 4.5rem;
   overflow: hidden;
 }
 
@@ -14,7 +14,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, .9fr);
   gap: clamp(2rem, 1rem + 4vw, 4.5rem);
-  align-items: center;
+  align-items: start;
   width: 100%;
 }
 
@@ -79,7 +79,7 @@
 .hero-stack .stack-label { color: var(--muted); font-size: var(--fs-xs); font-weight: 600; margin-right: .25rem; text-transform: uppercase; letter-spacing: .12em; }
 
 /* Retrato */
-.hero-visual { position: relative; justify-self: center; width: min(100%, 400px); }
+.hero-visual { position: relative; justify-self: center; width: min(100%, 400px); margin-top: 3.5rem; }
 
 .portrait {
   position: relative;
@@ -122,7 +122,7 @@
 @media (max-width: 991.98px) {
   .hero { min-height: auto; padding-top: 6.5rem; }
   .hero-grid { grid-template-columns: 1fr; }
-  .hero-visual { order: -1; width: min(70%, 300px); }
+  .hero-visual { order: -1; width: min(70%, 300px); margin-top: 0; }
   .hero-float--top { left: -22%; }
   .hero-float--bottom { right: -22%; }
 }
