@@ -631,28 +631,28 @@
           <div class="row g-3">
             <div class="col-md-6">
               <label for="name" class="form-label">Nombre</label>
-              <input name="name" id="name" type="text" class="form-control" placeholder="Tu nombre" autocomplete="given-name" required />
-              <div class="invalid-feedback">Ingresá tu nombre.</div>
+              <input name="name" id="name" aria-describedby="name-error" type="text" class="form-control" placeholder="Tu nombre" autocomplete="given-name" required />
+              <div class="invalid-feedback" id="name-error">Ingresá tu nombre.</div>
             </div>
             <div class="col-md-6">
               <label for="lastname" class="form-label">Apellido</label>
-              <input name="lastname" id="lastname" type="text" class="form-control" placeholder="Tu apellido" autocomplete="family-name" required />
-              <div class="invalid-feedback">Ingresá tu apellido.</div>
+              <input name="lastname" id="lastname" aria-describedby="lastname-error" type="text" class="form-control" placeholder="Tu apellido" autocomplete="family-name" required />
+              <div class="invalid-feedback" id="lastname-error">Ingresá tu apellido.</div>
             </div>
             <div class="col-md-6">
               <label for="email" class="form-label">Correo electrónico</label>
-              <input name="email" id="email" type="email" class="form-control" placeholder="nombre@ejemplo.com" autocomplete="email" required />
-              <div class="invalid-feedback">Ingresá un email válido.</div>
+              <input name="email" id="email" aria-describedby="email-error" type="email" class="form-control" placeholder="nombre@ejemplo.com" autocomplete="email" required />
+              <div class="invalid-feedback" id="email-error">Ingresá un email válido.</div>
             </div>
             <div class="col-md-6">
               <label for="subject" class="form-label">Asunto</label>
-              <input name="subject" id="subject" type="text" class="form-control" placeholder="Asunto del mensaje" required />
-              <div class="invalid-feedback">Ingresá un asunto.</div>
+              <input name="subject" id="subject" aria-describedby="subject-error" type="text" class="form-control" placeholder="Asunto del mensaje" required />
+              <div class="invalid-feedback" id="subject-error">Ingresá un asunto.</div>
             </div>
             <div class="col-12">
               <label for="message" class="form-label">Mensaje</label>
-              <textarea name="message" id="message" class="form-control" rows="5" placeholder="Contame sobre tu proyecto o consulta..." required></textarea>
-              <div class="invalid-feedback">Escribí tu mensaje.</div>
+              <textarea name="message" id="message" aria-describedby="message-error" class="form-control" rows="5" placeholder="Contame sobre tu proyecto o consulta..." required></textarea>
+              <div class="invalid-feedback" id="message-error">Escribí tu mensaje.</div>
             </div>
             <div class="col-12 form-actions">
               <button type="submit" class="btn-brand">
@@ -662,6 +662,7 @@
               <button type="reset" class="btn-ghost">Limpiar</button>
             </div>
           </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
         </form>
       </div>
     </div>
