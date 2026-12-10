@@ -205,6 +205,7 @@ ul, ol { margin: 0; padding: 0; }
   z-index: 0;
 }
 .deco-lines circle { fill: var(--text); }
+@media (max-width: 575.98px) { .deco-lines { display: none; } }
 
 /* =========================================================
    ACCESIBILIDAD

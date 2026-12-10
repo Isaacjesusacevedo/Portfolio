@@ -51,7 +51,7 @@
   font-size: var(--fs-xs);
   color: var(--muted);
 }
-.metric b { font-family: var(--font-display); font-weight: 900; font-size: .95rem; color: var(--accent); }
+.metric b { white-space: nowrap; font-family: var(--font-display); font-weight: 900; font-size: .95rem; color: var(--accent); }
 .metric--success b { color: var(--success); }
 
 /* EDUCACIÓN */
