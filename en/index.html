@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Isaac Acevedo – Full-Stack Web Developer · Systems Analyst</title>
+  <meta name="description" content="Isaac Acevedo, Full-Stack Web Developer and Systems Analyst based in Buenos Aires. Vue 3, TypeScript, ASP.NET Core and SQL Server. Available to start now." />
+  <meta name="author" content="Isaac Acevedo" />
+  <link rel="canonical" href="https://isaacjesusacevedo.github.io/Portfolio/en/" />
+  <link rel="alternate" hreflang="es" href="https://isaacjesusacevedo.github.io/Portfolio/" />
+  <link rel="alternate" hreflang="en" href="https://isaacjesusacevedo.github.io/Portfolio/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://isaacjesusacevedo.github.io/Portfolio/" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#04060C" />
+
+  <!-- Theme before first paint (no flash): dark by default, follows prefers-color-scheme on the first visit -->
+  <script>
+    (function () {
+      var root = document.documentElement, t = null;
+      try { t = localStorage.getItem('theme'); } catch (e) {}
+      if (t !== 'light' && t !== 'dark') {
+        t = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+      }
+      root.setAttribute('data-theme', t);
+      root.setAttribute('data-bs-theme', t);
+      root.classList.add('js');
+      var m = document.querySelector('meta[name="theme-color"]');
+      if (m) m.setAttribute('content', t === 'light' ? '#F3F6FB' : '#04060C');
+    })();
+  </script>
+
+  <!-- Favicons -->
+  <link rel="icon" href="../media/favicon/favicon.ico" sizes="any" />
+  <link rel="icon" href="../media/favicon/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../media/favicon/favicon-32.png" type="image/png" sizes="32x32" />
+  <link rel="apple-touch-icon" href="../media/favicon/apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile" />
+  <meta property="og:site_name" content="Isaac Acevedo · Portfolio" />
+  <meta property="og:url" content="https://isaacjesusacevedo.github.io/Portfolio/en/" />
+  <meta property="og:title" content="Isaac Acevedo – Full-Stack Web Developer · Systems Analyst" />
+  <meta property="og:description" content="Isaac Acevedo, Full-Stack Web Developer and Systems Analyst based in Buenos Aires. Vue 3, TypeScript, ASP.NET Core and SQL Server. Available to start now." />
+  <meta property="og:image" content="https://isaacjesusacevedo.github.io/Portfolio/media/og/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Isaac Acevedo, Full-Stack Web Developer, next to a screenshot of Sistema Industrial" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="es_AR" />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Isaac Acevedo – Full-Stack Web Developer · Systems Analyst" />
+  <meta name="twitter:description" content="Isaac Acevedo, Full-Stack Web Developer and Systems Analyst based in Buenos Aires. Vue 3, TypeScript, ASP.NET Core and SQL Server. Available to start now." />
+  <meta name="twitter:image" content="https://isaacjesusacevedo.github.io/Portfolio/media/og/og-image.jpg" />
+
+  <!-- Fonts: Montserrat (headings) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap"></noscript>
+
+  <link rel="stylesheet" href="../css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="../css/base/global.css">
+  <link rel="stylesheet" href="../css/components/buttons.css">
+  <link rel="stylesheet" href="../css/components/cards.css">
+  <link rel="stylesheet" href="../css/components/tags.css">
+  <link rel="stylesheet" href="../css/layout/navbar.css">
+  <link rel="stylesheet" href="../css/layout/section.css">
+  <link rel="stylesheet" href="../css/layout/footer.css">
+  <link rel="stylesheet" href="../css/pages/hero.css">
+  <link rel="stylesheet" href="../css/pages/about.css">
+  <link rel="stylesheet" href="../css/pages/experience.css">
+  <link rel="stylesheet" href="../css/pages/skills.css">
+  <link rel="stylesheet" href="../css/pages/projects.css">
+  <link rel="stylesheet" href="../css/pages/navyblue.css">
+  <link rel="stylesheet" href="../css/pages/contact.css">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Isaac Jesús Acevedo",
+    "alternateName": "Isaac Acevedo",
+    "jobTitle": "Full-Stack Web Developer · Systems Analyst",
+    "url": "https://isaacjesusacevedo.github.io/Portfolio/en/",
+    "image": "https://isaacjesusacevedo.github.io/Portfolio/media/fotocv.jpeg",
+    "email": "mailto:isaac.acevedor1610@gmail.com",
+    "address": { "@type": "PostalAddress", "addressLocality": "José León Suárez", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
+    "sameAs": [
+      "https://www.linkedin.com/in/isaac-acevedo-9a41a4282/",
+      "https://github.com/Isaacjesusacevedo",
+      "https://www.instagram.com/navyblue.sistemas/"
+    ],
+    "knowsAbout": ["Vue 3", "TypeScript", "JavaScript", "HTML5", "CSS3", "Bootstrap", "Pinia", "Element Plus", "Vite", "C#", ".NET 9", "ASP.NET Core", "ADO.NET", "Entity Framework Core", "JWT", "SQL Server", "PostgreSQL", "Oracle", "MySQL", "REST APIs", "N-Tier", "MSTest", "Docker", "Git", "UML", "PERT/CPM", "Scrum", "Kanban"],
+    "knowsLanguage": ["es", "en"],
+    "alumniOf": {
+      "@type": "EducationalOrganization",
+      "name": "ISFD y T N.º 114 – Instituto Tupac Amaru"
+    }
+  }
+  </script>
+</head>
+
+<body data-bs-spy="scroll" data-bs-target="#topnav" data-bs-root-margin="0px 0px -40%">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- NAVBAR -->
+  <nav id="topnav" class="navbar navbar-expand-lg fixed-top navbar-nb" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="#home">Isaac <span>Acevedo</span></a>
+
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navcol" aria-controls="navcol" aria-expanded="false" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navcol">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#navy-blue">Navy Blue</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions ms-lg-3">
+          <a class="lang-switch" href="../" hreflang="es" lang="es" aria-label="ES · Versión en español">ES</a>
+          <!-- TODO: si hay CV en inglés, enlazarlo acá -->
+          <a class="btn-brand btn-small" href="../media/cvisaacjesusacevedo.pdf" download="CV-Isaac-Acevedo.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+            Download CV (ES)
+          </a>
+          <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Light theme" aria-pressed="false">
+            <svg class="icon-sun" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="icon-moon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+  <!-- HERO -->
+  <header id="home" class="hero">
+    <svg class="deco-lines deco-lines--hero-left" viewBox="0 0 420 120" fill="none" aria-hidden="true">
+      <path d="M0 90H150L210 20H400" stroke="currentColor" stroke-width="1"/>
+      <circle cx="400" cy="20" r="4"/>
+    </svg>
+    <svg class="deco-lines deco-lines--hero-right" viewBox="0 0 460 120" fill="none" aria-hidden="true">
+      <path d="M460 100H260L200 30H40" stroke="currentColor" stroke-width="1"/>
+      <circle cx="40" cy="30" r="4"/>
+    </svg>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="status-badge"><span class="pulse-dot" aria-hidden="true"></span>Available · can start now</p>
+        <p class="kicker">Portfolio</p>
+        <h1 class="hero-title">Isaac <span>Acevedo</span></h1>
+        <p class="hero-role">Full-Stack Web Developer<span class="sep" aria-hidden="true">·</span>Systems Analyst</p>
+
+        <p class="hero-value">I digitize plant and business processes: from Excel to web systems people use every day.</p>
+
+        <p class="hero-description">
+          Systems Analyst, graduated in Dec. 2026. I work with <strong>Vue 3, TypeScript and ASP.NET Core</strong>,
+          and with <strong>SQL Server and PostgreSQL</strong> databases. <strong>5+ years</strong> in management control
+          and industrial operations.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn-brand btn-lg-nb" href="#projects">
+            See projects
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a class="btn-ghost btn-lg-nb" href="#contact">Contact</a>
+        </div>
+
+        <ul class="chips hero-stack" aria-label="Current stack">
+          <li class="stack-label" aria-hidden="true">Stack</li>
+          <li class="chip">Vue 3</li>
+          <li class="chip">TypeScript</li>
+          <li class="chip">ASP.NET Core</li>
+          <li class="chip">.NET 9</li>
+          <li class="chip">SQL Server</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="portrait">
+          <img src="../media/fotocv.webp" srcset="../media/fotocv-360.webp 360w, ../media/fotocv.webp 640w" sizes="(max-width: 575px) 62vw, (max-width: 991px) 300px, 400px" alt="Isaac Acevedo smiling, wearing a plaid shirt" width="640" height="856" fetchpriority="high" />
+        </div>
+        <div class="hero-float hero-float--top card-nb stat">
+          <div class="stat-value">5+ years</div>
+          <div class="stat-label">in industry</div>
+        </div>
+        <div class="hero-float hero-float--bottom card-nb stat">
+          <div class="stat-value">5</div>
+          <div class="stat-label">projects</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about" class="section" aria-labelledby="about-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">About me</p>
+        <h2 id="about-title">From the problem to a solution in production</h2>
+      </div>
+
+      <div class="about-layout">
+        <div class="about-text reveal">
+          <p>
+            I'm a <strong>Full-Stack Web Developer</strong> and <strong>Systems Analyst</strong>. I focus on writing
+            <strong>clean, maintainable code</strong> and on understanding the process before I start coding.
+          </p>
+          <p>
+            <strong>I digitize manual processes for small and mid-sized businesses</strong>, taking each project from the
+            problem to a deployed solution. I organize my work with <strong>Scrum and Kanban</strong>.
+          </p>
+
+          <ul class="highlights">
+            <li class="highlight card-nb">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>
+              </span>
+              <div>
+                <p class="highlight-title">Full-Stack</p>
+                <p class="highlight-desc">Vue 3 + TypeScript · ASP.NET Core + SQL Server / PostgreSQL</p>
+              </div>
+            </li>
+            <li class="highlight card-nb">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg>
+              </span>
+              <div>
+                <p class="highlight-title">Programming Tutor</p>
+                <p class="highlight-desc">Instituto Tupac Amaru (2023-2024)</p>
+              </div>
+            </li>
+            <li class="highlight card-nb">
+              <span class="highlight-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg>
+              </span>
+              <div>
+                <p class="highlight-title">5+ years in operations</p>
+                <p class="highlight-desc">Plant management control and coordination of teams of 6 to 10 people</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="about-cta">
+            <a class="btn-brand" href="#projects">My projects</a>
+            <a class="btn-ghost" href="#contact">Let's talk</a>
+          </div>
+        </div>
+
+        <div class="about-stats reveal">
+          <div class="card-nb stat">
+            <div class="stat-value">2023</div>
+            <div class="stat-label">Sistema Industrial in production, used daily at the plant</div>
+          </div>
+          <div class="card-nb stat">
+            <div class="stat-value">6 to 10</div>
+            <div class="stat-label">people coordinated at the plant</div>
+          </div>
+          <div class="card-nb stat">
+            <div class="stat-value">Dec. 2026</div>
+            <div class="stat-label">Graduated as a Systems Analyst</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" class="section section--alt" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Experience</p>
+        <h2 id="experience-title">Career</h2>
+        <p class="lead-nb">Development, technology and data management.</p>
+      </div>
+
+      <ol class="timeline">
+        <li class="timeline-item timeline-item--current reveal">
+          <article class="card-nb card-pad">
+            <div class="timeline-head">
+              <h3>Operator &amp; Internal Systems Developer</h3>
+              <!-- TODO: a partir del 15/01/2027 cambiar "Present" por "Jan 2027" (igual que en la versión en español) -->
+              <span class="pill">Jun 2021 – Present</span>
+            </div>
+            <p class="timeline-company">Toxic Shine · cleaning products manufacturer</p>
+            <ul class="timeline-tasks">
+              <li>In 2023 I built <strong><a href="sistema-industrial.html">Sistema Industrial</a></strong>, which replaced the Excel spreadsheets for weekly production and is used every day at the plant.</li>
+              <li>5+ years in management control and operations.</li>
+              <li>In practice, I coordinate teams of 6 to 10 people.</li>
+            </ul>
+            <ul class="timeline-metrics" aria-label="Measurable results">
+              <li class="metric"><b>3 h → 1 h</b> weekly stock control</li>
+              <li class="metric metric--success"><b>+40%</b> productivity</li>
+              <li class="metric"><b>−60%</b> technical errors</li>
+              <li class="metric metric--success"><b>0</b> calculation errors</li>
+              <li class="metric"><b>20% → 80%</b> of stock control automated</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="timeline-item reveal">
+          <article class="card-nb card-pad">
+            <div class="timeline-head">
+              <h3>Programming &amp; Digital Tools Tutor</h3>
+              <span class="pill">Feb 2023 – Nov 2024</span>
+            </div>
+            <p class="timeline-company">Instituto Tupac Amaru</p>
+            <ul class="timeline-tasks">
+              <li>Taught <strong>HTML, CSS, JavaScript and Vue.js</strong> through hands-on projects.</li>
+              <li>Reviewed code and reinforced good programming and debugging practices.</li>
+            </ul>
+            <!-- TODO: sumar un logro medible de la tutoría (igual que en la versión en español) -->
+            <ul class="timeline-metrics" aria-label="Role details">
+              <li class="metric"><b>1 year 10 months</b> of tutoring</li>
+              <li class="metric"><b>4</b> technologies taught</li>
+            </ul>
+          </article>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section" aria-labelledby="skills-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Skills</p>
+        <h2 id="skills-title">Tech stack</h2>
+        <p class="lead-nb">The tools I work with. The ones marked <em>learning</em> are the ones I'm currently studying.</p>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group card-nb reveal">
+          <h3>Frontend</h3>
+          <ul class="chips"><li class="chip">Vue 3</li><li class="chip">TypeScript</li><li class="chip">JavaScript</li><li class="chip">HTML5 / CSS3</li><li class="chip">Bootstrap</li><li class="chip">Pinia</li><li class="chip">Element Plus</li><li class="chip">Vite</li><li class="chip chip--learning">React</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Backend</h3>
+          <ul class="chips"><li class="chip">C#</li><li class="chip">.NET 9</li><li class="chip">ASP.NET Core (Minimal APIs)</li><li class="chip">ADO.NET</li><li class="chip">Entity Framework Core</li><li class="chip">JWT</li><li class="chip chip--learning">Node.js</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Databases</h3>
+          <ul class="chips"><li class="chip">SQL Server</li><li class="chip">PostgreSQL / Supabase</li><li class="chip">Oracle</li><li class="chip">MySQL</li></ul>
+          <p class="skill-note">SQL Server: stored procedures and schema design. Oracle: loading tables and writing functions.</p>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Systems analysis</h3>
+          <ul class="chips"><li class="chip">UML: class, activity, use case</li><li class="chip">User stories</li><li class="chip">PERT / CPM</li><li class="chip">Gantt</li><li class="chip">Technical documentation</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Architecture &amp; testing</h3>
+          <ul class="chips"><li class="chip">N-Tier</li><li class="chip">REST API design</li><li class="chip">MSTest + Moq</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Data</h3>
+          <ul class="chips"><li class="chip">Advanced Excel</li></ul>
+          <p class="skill-note">Management control and operational reporting at the plant.</p>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Tools</h3>
+          <ul class="chips"><li class="chip">Git / GitHub</li><li class="chip">Docker</li><li class="chip">Postman</li><li class="chip">Vercel</li><li class="chip">Render</li><li class="chip">Netlify</li><li class="chip">VS Code</li><li class="chip">Visual Studio</li><li class="chip">Miro</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Methodologies</h3>
+          <ul class="chips"><li class="chip">Scrum</li><li class="chip">Kanban</li></ul>
+        </div>
+        <div class="skill-group card-nb reveal">
+          <h3>Languages</h3>
+          <ul class="chips"><li class="chip">Spanish · native</li><li class="chip">English · B2 upper-intermediate</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section section--alt" aria-labelledby="projects-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Projects</p>
+        <h2 id="projects-title">What I've built</h2>
+        <p class="lead-nb">Systems in production, team projects and personal work.</p>
+      </div>
+
+      <div class="projects-grid">
+        <article class="project project--featured card-nb card-nb--hover reveal">
+          <div class="project-media">
+            <span class="badge-featured">★ Featured</span>
+            <img src="../media/sistema-industrial/capturas/avance-semana.webp" alt="Sistema Industrial: weekly progress with stock indicators" width="1168" height="881" loading="lazy">
+            <img class="img-hover" src="../media/sistema-industrial/capturas/historial-semanas.webp" alt="" width="1168" height="881" loading="lazy">
+          </div>
+          <div class="project-body">
+            <h3>Sistema Industrial</h3>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">TypeScript</li><li class="chip">ASP.NET Core 9</li><li class="chip">SQL Server</li><li class="chip">JWT</li></ul>
+            <p class="project-desc">Web app to manage a plant's weekly production. It replaced the Excel spreadsheets and has been in daily use since 2023.</p>
+            <div class="featured-stats">
+              <div class="stat"><div class="stat-value">3 h → 1 h</div><div class="stat-label">weekly stock control</div></div>
+              <div class="stat"><div class="stat-value stat-value--success">+40%</div><div class="stat-label">productivity</div></div>
+              <div class="stat"><div class="stat-value stat-value--success">0</div><div class="stat-label">calculation errors</div></div>
+            </div>
+            <div class="project-links">
+              <a href="sistema-industrial.html" class="btn-accent btn-small">Read the case study</a>
+              <a href="https://sistema-industrial-teal.vercel.app/semanas" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
+              <a href="https://github.com/Isaacjesusacevedo/SistemaIndustrial" target="_blank" rel="noopener" class="btn-ghost btn-small">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card-nb card-nb--hover reveal">
+          <div class="project-media">
+            <img src="../media/proyectos/sistema-academico.webp" alt="Institutional Management System: the institute's home screen" width="960" height="441" loading="lazy">
+            <img class="img-hover" src="../media/proyectos/sistema-academico-formulario.webp" alt="" width="960" height="730" loading="lazy">
+          </div>
+          <div class="project-body">
+            <h3>Institutional Management System</h3>
+            <ul class="chips" aria-label="Stack"><li class="chip">HTML · CSS · JS</li><li class="chip">ASP.NET Core 9</li><li class="chip">ADO.NET</li><li class="chip">SQL Server</li><li class="chip">JWT + BCrypt</li></ul>
+            <p class="project-desc">Academic management for Instituto Tupac Amaru: programs, students, administrators, teachers, reports and forms. Team project.</p>
+            <ul class="project-results">
+              <li>Enrollment built on 3 APIs: <strong>api-estudiantes</strong>, <strong>api-inf-academica</strong> (validates the student against api-estudiantes) and <strong>api-inscripcion</strong>.</li>
+              <li>My role: the Enrollment / Academic Information module (api-inf-academica) and the final project defense.</li>
+            </ul>
+            <ul class="evolution" aria-label="Technical evolution">
+              <li><b>Data:</b> JSON files <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">moved to</span> SQL Server + JWT</li>
+              <li><b>Frontend:</b> Vue 3 <span class="arrow" aria-hidden="true">→</span><span class="visually-hidden">moved to</span> HTML, CSS and JavaScript</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://paginawebtupacamaru.netlify.app/login" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
+              <a href="https://github.com/Isaacjesusacevedo/PaginaWebTupacAmaru" target="_blank" rel="noopener" class="btn-ghost btn-small">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card-nb card-nb--hover reveal">
+          <div class="project-media">
+            <img src="../media/proyectos/brana.webp" alt="Brana — Esoteric Store: store home page" width="960" height="479" loading="lazy">
+            <img class="img-hover" src="../media/proyectos/brana-filosofia.webp" alt="" width="960" height="499" loading="lazy">
+          </div>
+          <div class="project-body">
+            <h3>Brana — Esoteric Store</h3>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">ASP.NET Core 9</li><li class="chip">EF Core</li><li class="chip">PostgreSQL (Supabase)</li><li class="chip">Docker</li></ul>
+            <p class="project-desc">E-commerce with a catalog, cart, guest checkout and admin panel.</p>
+            <ul class="project-results">
+              <li>Guest checkout, no sign-up required.</li>
+              <li>Admin panel with image uploads to Cloudinary.</li>
+              <li>Dockerized backend on PostgreSQL (Supabase).</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://transcendent-torrone-b7c5f8.netlify.app" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
+              <a href="https://github.com/Isaacjesusacevedo/Brana" target="_blank" rel="noopener" class="btn-ghost btn-small">Code</a>
+              <a href="https://github.com/Isaacjesusacevedo/brana-backend" target="_blank" rel="noopener" class="btn-ghost btn-small">Backend code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card-nb card-nb--hover reveal">
+          <div class="project-media">
+            <img src="../media/proyectos/mymqueens.webp" alt="MyMQueens: booking site home page" width="830" height="529" loading="lazy">
+            <img class="img-hover" src="../media/proyectos/mymqueens-turnos.webp" alt="" width="960" height="414" loading="lazy">
+          </div>
+          <div class="project-body">
+            <h3>MyMQueens</h3>
+            <ul class="chips" aria-label="Stack"><li class="chip">Vue 3</li><li class="chip">Vite</li><li class="chip">TypeScript</li><li class="chip">GitHub Pages</li></ul>
+            <p class="project-desc">Appointment booking for a hair and nail art salon, with discounted bundles.</p>
+            <ul class="project-results">
+              <li>Discounted service bundles.</li>
+              <li>Several services in a single booking.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://isaacjesusacevedo.github.io/MyMQueens/" target="_blank" rel="noopener" class="btn-brand btn-small">Demo</a>
+              <a href="https://github.com/Isaacjesusacevedo/MyMQueens" target="_blank" rel="noopener" class="btn-ghost btn-small">Code</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project card-nb card-nb--hover reveal">
+          <div class="project-media">
+            <img src="../media/proyectos/portfolio.webp" alt="Screenshot of this portfolio with the Navy Blue identity" width="960" height="600" loading="lazy">
+          </div>
+          <div class="project-body">
+            <h3>This portfolio</h3>
+            <ul class="chips" aria-label="Stack"><li class="chip">HTML5</li><li class="chip">CSS3</li><li class="chip">Bootstrap 5.3</li><li class="chip">JavaScript</li></ul>
+            <p class="project-desc">Personal site built from scratch, with no frameworks or build step, using the Navy Blue visual identity.</p>
+            <ul class="project-results">
+              <li>Accessible light and dark themes that remember your choice.</li>
+              <li>Contact form with validation and real delivery (EmailJS).</li>
+              <li>Available in Spanish and English.</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://github.com/Isaacjesusacevedo/Portfolio" target="_blank" rel="noopener" class="btn-ghost btn-small">Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="roadmap card-nb card-pad reveal">
+        <h3>Coming up</h3>
+        <ul class="chips">
+          <li class="chip">Sistema Industrial v2.0 · multi-company (Feb. 2027)</li>
+          <li class="chip">PDF reports</li>
+          <li class="chip">Offline-first PWA</li>
+          <li class="chip">Dashboards with Chart.js</li>
+          <li class="chip">Tests with Vitest + Playwright</li>
+          <li class="chip">Supply recipes with shortage alerts</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- NAVY BLUE -->
+  <section id="navy-blue" class="section" aria-labelledby="navy-blue-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">My brand</p>
+        <h2 id="navy-blue-title">Navy Blue</h2>
+      </div>
+
+      <article class="nb-brand card-nb reveal">
+        <div class="nb-brand-visual">
+          <img src="../media/brand/navyblue-logo-negativo.svg" alt="Navy Blue logo" width="300" height="109" loading="lazy">
+          <div class="nb-palette" role="img" aria-label="Brand palette: navy, blue, sky blue, amber and gold">
+            <span style="background:#1E3A8A"></span><span style="background:#2563EB"></span><span style="background:#60A5FA"></span><span style="background:#F59E0B"></span><span style="background:#FCD34D"></span>
+          </div>
+        </div>
+        <div class="nb-brand-body">
+          <p class="nb-tagline">My brand of web systems for small and mid-sized businesses. First product: <a href="sistema-industrial.html">Sistema Industrial</a>.</p>
+          <ul class="nb-done">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Visual identity:</strong> logo, navy + amber palette and typography.</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>One-month campaign on Instagram and LinkedIn:</strong> content calendar, carousels, story highlights and posts scheduled with Buffer.</span></li>
+          </ul>
+          <div class="nb-links">
+            <a class="btn-accent btn-small" href="https://www.instagram.com/navyblue.sistemas/" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+              @navyblue.sistemas
+            </a>
+            <a class="btn-ghost btn-small" href="mailto:navyblue.sistemas@gmail.com">navyblue.sistemas@gmail.com</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="section section--alt" aria-labelledby="education-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Education</p>
+        <h2 id="education-title">Education</h2>
+      </div>
+
+      <div class="grid-2">
+        <article class="edu-card card-nb card-pad reveal">
+          <div class="edu-head">
+            <h3>Higher Technical Degree in Systems Analysis</h3>
+            <span class="pill">Graduated · Dec. 2026</span>
+          </div>
+          <p class="edu-place">ISFD y T N.º 114 – Instituto Tupac Amaru · 2023 – 2026</p>
+          <p>Systems analysis, design and development: programming, databases, networks and agile methodologies. Focus on <strong>layered architecture, OOP, database modeling and software development</strong>.</p>
+        </article>
+
+        <article class="edu-card card-nb card-pad reveal">
+          <div class="edu-head">
+            <h3>Web Page Development Course</h3>
+            <span class="pill">Completed · 6 months</span>
+          </div>
+          <p class="edu-place">Municipalidad de General San Martín · 2023</p>
+          <p>Web development with HTML, CSS and JavaScript. Responsive design, accessibility and frontend best practices.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <div class="container">
+      <div class="section-head reveal">
+        <p class="kicker">Contact</p>
+        <h2 id="contact-title">Let's talk</h2>
+        <p class="lead-nb">Have an opportunity or a project in mind? Write to me.</p>
+      </div>
+
+      <div class="contact-layout">
+        <ul class="contact-list reveal">
+          <li class="contact-item card-nb">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
+            <div>
+              <div class="contact-label">Email</div>
+              <a href="mailto:isaac.acevedor1610@gmail.com">isaac.acevedor1610@gmail.com</a>
+            </div>
+          </li>
+          <li class="contact-item card-nb">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+            </span>
+            <div>
+              <div class="contact-label">LinkedIn</div>
+              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/isaac-acevedo-9a41a4282/">linkedin.com/in/isaac-acevedo-9a41a4282</a>
+            </div>
+          </li>
+          <li class="contact-item card-nb">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.63 0-12 5.37-12 12 0 5.3 3.44 9.8 8.21 11.39.6.11.79-.26.79-.58v-2.23c-3.34.73-4.03-1.42-4.03-1.42-.55-1.39-1.33-1.76-1.33-1.76-1.09-.75.08-.73.08-.73 1.21.08 1.84 1.24 1.84 1.24 1.07 1.83 2.81 1.3 3.49 1 .11-.78.42-1.31.76-1.6-2.67-.31-5.47-1.34-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.12-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 6.01 0c2.29-1.55 3.3-1.23 3.3-1.23.65 1.65.24 2.87.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.62-5.48 5.92.43.37.82 1.1.82 2.22v3.29c0 .32.19.69.8.58A12 12 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            </span>
+            <div>
+              <div class="contact-label">GitHub</div>
+              <a target="_blank" rel="noopener noreferrer" href="https://github.com/Isaacjesusacevedo">github.com/Isaacjesusacevedo</a>
+            </div>
+          </li>
+          <li class="contact-item card-nb">
+            <span class="contact-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.47-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.05 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37A9.86 9.86 0 0 1 2.16 12C2.16 6.55 6.6 2.12 12.06 2.12c2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.89 9.89zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z"/></svg>
+            </span>
+            <div>
+              <div class="contact-label">WhatsApp</div>
+              <a target="_blank" rel="noopener noreferrer" href="https://wa.me/5491127298993">+54 9 11 2729-8993</a>
+            </div>
+          </li>
+        </ul>
+
+        <form id="formulario-contacto" class="contact-form card-nb needs-validation reveal" novalidate>
+          <input type="text" name="_hny" id="_hny" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="name" class="form-label">First name</label>
+              <input name="name" id="name" aria-describedby="name-error" type="text" class="form-control" placeholder="Your first name" autocomplete="given-name" required />
+              <div class="invalid-feedback" id="name-error">Enter your first name.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="lastname" class="form-label">Last name</label>
+              <input name="lastname" id="lastname" aria-describedby="lastname-error" type="text" class="form-control" placeholder="Your last name" autocomplete="family-name" required />
+              <div class="invalid-feedback" id="lastname-error">Enter your last name.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="email" class="form-label">Email</label>
+              <input name="email" id="email" aria-describedby="email-error" type="email" class="form-control" placeholder="name@example.com" autocomplete="email" required />
+              <div class="invalid-feedback" id="email-error">Enter a valid email address.</div>
+            </div>
+            <div class="col-md-6">
+              <label for="subject" class="form-label">Subject</label>
+              <input name="subject" id="subject" aria-describedby="subject-error" type="text" class="form-control" placeholder="Message subject" required />
+              <div class="invalid-feedback" id="subject-error">Enter a subject.</div>
+            </div>
+            <div class="col-12">
+              <label for="message" class="form-label">Message</label>
+              <textarea name="message" id="message" aria-describedby="message-error" class="form-control" rows="5" placeholder="Tell me about your project or question..." required></textarea>
+              <div class="invalid-feedback" id="message-error">Write your message.</div>
+            </div>
+            <div class="col-12 form-actions">
+              <button type="submit" class="btn-brand">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7z"/></svg>
+                Send message
+              </button>
+              <button type="reset" class="btn-ghost">Clear</button>
+            </div>
+          </div>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-name">Isaac Acevedo</p>
+          <p class="footer-tagline">Full-Stack Web Developer · Systems Analyst</p>
+          <p class="footer-desc">I build web applications with a focus on clean code, good practices and user experience.</p>
+        </div>
+
+        <nav aria-label="Footer navigation">
+          <h2 class="footer-title">Navigation</h2>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#navy-blue">Navy Blue</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 class="footer-title">Contact</h2>
+          <ul class="footer-links">
+            <li><a href="mailto:isaac.acevedor1610@gmail.com">Email</a></li>
+            <li><a href="https://www.linkedin.com/in/isaac-acevedo-9a41a4282/" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="https://github.com/Isaacjesusacevedo" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://wa.me/5491127298993" target="_blank" rel="noopener">WhatsApp</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <a class="footer-brand-logo" href="https://www.instagram.com/navyblue.sistemas/" target="_blank" rel="noopener" aria-label="Navy Blue on Instagram">
+            <img class="logo-dark" src="../media/brand/navyblue-logo-negativo.svg" alt="Navy Blue" width="170" height="62" loading="lazy">
+            <img class="logo-light" src="../media/brand/navyblue-logo-color.svg" alt="Navy Blue" width="170" height="62" loading="lazy">
+          </a>
+          <p class="footer-brand-text">Web systems for small and mid-sized businesses.</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Isaac Acevedo · All rights reserved</p>
+        <p>José León Suárez, Buenos Aires, Argentina</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="../js/toast.js" defer></script>
+  <script src="../js/form.js" defer></script>
+  <script src="../js/theme.js" defer></script>
+</body>
+</html>

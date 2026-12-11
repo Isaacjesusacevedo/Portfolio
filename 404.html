@@ -36,8 +36,9 @@
     .nf-inner { position: relative; z-index: 1; max-width: 620px; text-align: center; }
     .nf-code { font-family: var(--font-display); font-weight: 900; font-size: clamp(5rem, 3rem + 10vw, 9rem); line-height: 1; color: var(--accent); margin: 0 0 .5rem; }
     .nf h1 { font-size: var(--fs-xl); }
-    .nf p:not(.nf-code):not(.kicker) { color: var(--muted); margin-bottom: 2rem; }
+    .nf p:not(.nf-code):not(.kicker):not(.nf-en) { color: var(--muted); margin-bottom: 2rem; }
     .nf-actions { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+    .nf .nf-en { color: var(--muted); margin: 2rem 0 0; font-size: var(--fs-sm, .9rem); }
     .nf .kicker { justify-content: center; }
     .deco-lines--a { left: 0; top: 12%; width: min(40vw, 420px); }
     .deco-lines--b { right: 0; bottom: 10%; width: min(40vw, 460px); }
@@ -63,6 +64,7 @@
         <a class="btn-ghost btn-lg-nb" href="sistema-industrial.html">Ver caso de estudio</a>
         <a class="btn-ghost btn-lg-nb" href="./#contacto">Contacto</a>
       </div>
+      <p class="nf-en" lang="en">This page doesn't exist. <a href="en/">Go to the English version</a>.</p>
     </div>
   </main>
 </body>

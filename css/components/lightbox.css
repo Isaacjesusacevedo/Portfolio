@@ -32,6 +32,7 @@
   color: #fff;
   border: 1px solid rgba(255, 255, 255, .2);
 }
+:lang(en) .lb-trigger::after { content: 'Enlarge'; }
 .lb-trigger:focus-visible { outline-offset: -3px; }
 
 .gallery-item figcaption { padding: 1rem 1.25rem 1.25rem; }

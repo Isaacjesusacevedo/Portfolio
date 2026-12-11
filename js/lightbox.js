@@ -25,7 +25,8 @@
     caption.innerHTML = '';
     const title = document.createElement('strong');
     title.textContent = t.dataset.title || '';
-    caption.append(title, document.createTextNode(` ${index + 1} de ${group.length}`));
+    const of = document.documentElement.lang.startsWith('en') ? 'of' : 'de';
+    caption.append(title, document.createTextNode(` ${index + 1} ${of} ${group.length}`));
     const multiple = group.length > 1;
     btnPrev.hidden = !multiple;
     btnNext.hidden = !multiple;

@@ -26,6 +26,7 @@
   font-size: .68rem;
   color: var(--accent);
 }
+:lang(en) .chip--learning::after { content: 'learning'; }
 
 .pill {
   display: inline-block;

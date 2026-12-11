@@ -68,3 +68,17 @@
   }
   .nav-actions { margin-top: .75rem; flex-wrap: wrap; }
 }
+
+/* Escritorio angosto (992–1199 px): menos aire para que entren links, idioma, CV y tema */
+@media (min-width: 992px) {
+  .navbar-nb .nav-link,
+  .nav-actions .btn-small { white-space: nowrap; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar-nb .navbar-brand { font-size: .95rem; margin-right: .5rem; }
+  .navbar-nb .nav-link { padding: .5rem .45rem !important; font-size: .82rem; }
+  .navbar-nb .nav-link.active::after,
+  .navbar-nb .nav-link[aria-current="page"]::after { left: .45rem; right: .45rem; }
+  .nav-actions { gap: .4rem; }
+  .nav-actions.ms-lg-3 { margin-left: .5rem !important; }
+}

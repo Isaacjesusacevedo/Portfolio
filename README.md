@@ -41,6 +41,7 @@ semanal de una planta y se usa todos los días desde 2023. Tiene su propio [caso
 ## Funcionalidades
 
 - **Tema oscuro por defecto y tema claro**, persistente en `localStorage`. La primera vez respeta `prefers-color-scheme` y se aplica antes de pintar, sin parpadeo.
+- **Español e inglés**: versión en inglés en `/en/` con selector ES/EN en la barra de navegación, `hreflang` en cada página y en el `sitemap.xml`. Los textos del formulario y del lightbox se toman de `<html lang>`.
 - **Caso de estudio** de Sistema Industrial con galería y lightbox accesible (`<dialog>`, teclado, flechas y ESC).
 - **Formulario de contacto** con validación en tiempo real, mensajes de estado accesibles y envío real con EmailJS.
 - **SEO**: meta description, canonical, Open Graph y Twitter Card con imagen 1200x630, JSON-LD (`Person` y `SoftwareApplication`), `sitemap.xml` y `404.html`.
@@ -54,7 +55,8 @@ semanal de una planta y se usa todos los días desde 2023. Tiene su propio [caso
 Portfolio/
 ├── index.html                  # Página principal
 ├── sistema-industrial.html     # Caso de estudio de Sistema Industrial
-├── 404.html                    # Página de error (GitHub Pages)
+├── en/                         # Versión en inglés (index.html y sistema-industrial.html)
+├── 404.html                    # Página de error (GitHub Pages), con link a la versión en inglés
 ├── site.webmanifest            # Manifest (theme_color #04060C)
 ├── sitemap.xml · robots.txt
 ├── css/
@@ -101,7 +103,7 @@ El formulario usa EmailJS con una clave pública (`emailjs.init` en `js/form.js`
 
 ## Próximos pasos
 
-- Versión en inglés con selector ES/EN.
+- CV en inglés para enlazarlo desde la versión `/en/` (hoy enlaza el CV en español).
 - Botón "Copiar email" en Contacto.
 - Sumar el caso de estudio de Sistema Industrial v2.0 (multiempresa, reportes en PDF y modo sin conexión) cuando se lance, previsto para feb. 2027.
 

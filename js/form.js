@@ -3,6 +3,29 @@ emailjs.init("0n9-YVjZlzuWekevB");
 const form = document.getElementById("formulario-contacto");
 
 if (form) {
+  // Textos según el idioma de la página (<html lang>)
+  const MSG = {
+    es: {
+      invalidEmail: "Ingresá un email válido.",
+      checkFields: "Revisá los campos marcados en el formulario.",
+      sending: "Enviando mensaje…",
+      sentToast: "Mensaje enviado con éxito. ¡Gracias por contactarme!",
+      sentStatus: "Mensaje enviado con éxito. Te respondo a la brevedad.",
+      errorToast: "Ocurrió un error al enviar. Intentalo más tarde.",
+      errorStatus: "No se pudo enviar el mensaje. Probá de nuevo o escribime a isaac.acevedor1610@gmail.com.",
+    },
+    en: {
+      invalidEmail: "Enter a valid email address.",
+      checkFields: "Please check the highlighted fields.",
+      sending: "Sending message…",
+      sentToast: "Message sent. Thanks for reaching out!",
+      sentStatus: "Message sent. I'll get back to you soon.",
+      errorToast: "Something went wrong. Please try again later.",
+      errorStatus: "The message couldn't be sent. Try again or email me at isaac.acevedor1610@gmail.com.",
+    },
+  };
+  const t = MSG[document.documentElement.lang.startsWith("en") ? "en" : "es"];
+
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   // Mensaje de estado persistente y accesible (además del toast)
@@ -34,7 +57,7 @@ if (form) {
       return false;
     }
     if (field.type === "email" && value && !emailRe.test(value)) {
-      showFieldError(field, "Ingresá un email válido.");
+      showFieldError(field, t.invalidEmail);
       return false;
     }
     if (value) clearFieldError(field);
@@ -66,8 +89,8 @@ if (form) {
     const fields = Array.from(form.querySelectorAll("input:not([type='hidden']):not(#_hny), textarea"));
     const valid = fields.map(validateField).every(Boolean);
     if (!valid) {
-      showToast("Revisá los campos marcados en el formulario.", "error");
-      setStatus("Revisá los campos marcados en el formulario.", "error");
+      showToast(t.checkFields, "error");
+      setStatus(t.checkFields, "error");
       const firstInvalid = form.querySelector(".is-invalid");
       if (firstInvalid) firstInvalid.focus();
       return;
@@ -75,20 +98,20 @@ if (form) {
 
     const submitBtn = form.querySelector('button[type="submit"]');
     if (submitBtn) submitBtn.disabled = true;
-    setStatus("Enviando mensaje…");
+    setStatus(t.sending);
 
     emailjs.sendForm("service_jmso01m", "template_as1kicz", this)
       .then(() => {
-        showToast("Mensaje enviado con éxito. ¡Gracias por contactarme!");
-        setStatus("Mensaje enviado con éxito. Te respondo a la brevedad.", "success");
+        showToast(t.sentToast);
+        setStatus(t.sentStatus, "success");
         form.reset();
         form.classList.remove("was-validated");
         form.querySelectorAll(".is-valid").forEach((f) => f.classList.remove("is-valid"));
       })
       .catch((error) => {
         console.error("Error al enviar:", error);
-        showToast("Ocurrió un error al enviar. Intentalo más tarde.", "error");
-        setStatus("No se pudo enviar el mensaje. Probá de nuevo o escribime a isaac.acevedor1610@gmail.com.", "error");
+        showToast(t.errorToast, "error");
+        setStatus(t.errorStatus, "error");
       })
       .finally(() => {
         if (submitBtn) submitBtn.disabled = false;
